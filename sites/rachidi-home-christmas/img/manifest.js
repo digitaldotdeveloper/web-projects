@@ -89,5 +89,15 @@ window.WS_IMG = {
   "src": "img/wreath.webp",
   "w": 870,
   "h": 908
+ },
+ "hero-living-off-wide": {
+  "src": "img/hero-living-off-wide.webp",
+  "w": 1920,
+  "h": 1080
+ },
+ "hero-living-off-tall": {
+  "src": "img/hero-living-off-tall.webp",
+  "w": 1080,
+  "h": 1920
  }
 }
