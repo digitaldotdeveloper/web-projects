@@ -89,15 +89,12 @@ header nav a:hover::after{transform:none;transform-origin:left}
 html.lit .cast{opacity:1}
 .lights{position:absolute;left:0;right:0;top:100%;height:70px;pointer-events:none}
 .lights svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.b{position:absolute;width:13px;height:27px;margin-left:-6.5px;transform-origin:50% 0;rotate:var(--r)}
-.b::before{content:"";position:absolute;left:3px;top:0;width:7px;height:8px;border-radius:2px 2px 1px 1px;background:linear-gradient(90deg,#0a241c,#2f6350 45%,#0a241c)}
-.b::after{content:"";position:absolute;left:0;top:7px;width:13px;height:20px;border-radius:50% 50% 50% 50%/36% 36% 64% 64%;
-  background:radial-gradient(circle at 33% 26%,rgba(255,255,255,.5) 0 7%,transparent 22%),color-mix(in srgb,var(--c) 26%,#0b2126);box-shadow:inset 0 -3px 5px rgba(0,0,0,.5);
-  transition:background .3s,box-shadow .6s;transition-delay:calc(var(--i)*20ms)}
-html.lit .b::after{background:radial-gradient(circle at 33% 26%,#fff 0 9%,transparent 25%),radial-gradient(circle at 50% 56%,#fff 0,color-mix(in srgb,var(--c) 50%,#fff) 24%,var(--c) 64%,color-mix(in srgb,var(--c) 72%,#000) 100%);
-  box-shadow:0 0 5px 1px var(--c),0 0 18px 5px color-mix(in srgb,var(--c) 72%,transparent),0 0 56px 18px color-mix(in srgb,var(--c) 34%,transparent)}
-html.lit .b.tw::after{animation:flick var(--f) ease-in-out var(--t) infinite}
-@keyframes flick{0%,100%{opacity:1}44%{opacity:.5}52%{opacity:.85}}
+.b{position:absolute;width:27px;height:49px;margin-left:-13.5px;transform-origin:50% 4px;rotate:var(--r);background:center/100% 100% no-repeat}
+.b b{position:absolute;inset:0;background:center/100% 100% no-repeat;opacity:0;transition:opacity .35s calc(var(--i)*22ms)}
+.b::after{content:"";position:absolute;left:50%;top:62%;width:130px;height:130px;margin:-65px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 60%,transparent),transparent 66%);opacity:0;transition:opacity .7s calc(var(--i)*22ms);mix-blend-mode:screen;pointer-events:none}
+html.lit .b b{opacity:1} html.lit .b::after{opacity:.7}
+html.lit .b.tw b{animation:flick var(--f) ease-in-out var(--t) infinite}
+@keyframes flick{0%,100%{opacity:1}44%{opacity:.45}52%{opacity:.85}}
 
 /* ---------- hero slider: five layouts, five transitions ---------- */
 .hero{position:relative;height:100svh;min-height:690px;background:#0a2c32;color:var(--cream);overflow:hidden;isolation:isolate;touch-action:pan-y}
@@ -221,101 +218,111 @@ html.lit .cord:hover .lb{opacity:.85}
 .ribbon div{display:inline-block;animation:mq 34s linear infinite} .ribbon span{margin:0 26px} .ribbon span::after{content:"✦";margin-left:52px;font-size:11px}
 @keyframes mq{to{transform:translateX(-50%)}}
 
-/* ---------- gift guide ---------- */
-.guide{position:relative;padding:clamp(70px,9vw,140px) var(--gut);display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:clamp(30px,5vw,90px);align-items:start}
-.rail{position:sticky;top:112px}
-.rail .kick{color:var(--teal);margin-bottom:22px}
+/* ---------- lower sections: one dark-teal world, frosted glass, red actions ---------- */
+.sec{position:relative;background:var(--pine);color:var(--cream);padding:clamp(84px,9vw,150px) var(--gut);overflow:hidden;isolation:isolate}
+.sec::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(42% 55% at 8% 0%,rgba(27,123,126,.5),transparent 70%),radial-gradient(34% 44% at 96% 88%,rgba(179,33,43,.26),transparent 70%),radial-gradient(26% 32% at 72% 4%,rgba(217,170,79,.16),transparent 70%)}
+.sec.alt{background:#06222a} .sec.alt::before{background:radial-gradient(40% 50% at 94% 4%,rgba(27,123,126,.5),transparent 70%),radial-gradient(34% 44% at 2% 92%,rgba(179,33,43,.24),transparent 70%),radial-gradient(24% 30% at 30% 0%,rgba(217,170,79,.14),transparent 70%)}
+.sec .kick{color:var(--gold2);margin-bottom:22px}
 h2{font-weight:600;font-size:clamp(40px,5.2vw,86px);line-height:.96;letter-spacing:-.04em}
-h2 em.s{color:var(--teal)}
-.buds{margin-top:38px;border-top:1px solid var(--line)}
-.bud{display:grid;grid-template-columns:44px 1fr auto;align-items:baseline;width:100%;text-align:left;padding:19px 0;border-bottom:1px solid var(--line);position:relative;transition:padding .5s var(--out),color .3s}
-.bud i{font-family:var(--serif);font-size:14px;color:var(--teal)} .bud span{font-size:clamp(20px,2vw,27px);font-weight:500;letter-spacing:-.02em}
-.bud em{font-style:normal;font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.bud::before{content:"";position:absolute;inset:0 -14px;background:var(--pine);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--out);z-index:-1}
-.bud.on{color:var(--cream);padding-left:6px} .bud.on::before{transform:none} .bud.on i,.bud.on em{color:var(--gold2)}
-.rail .gifts{position:relative;width:210px;margin:34px 0 0 auto;animation:bob 6s ease-in-out infinite}
-@keyframes bob{50%{translate:0 -9px}}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,26px)}
-.card{display:block;opacity:0;transform:translateY(34px) scale(.97)}
-.cards.show .card{opacity:1;transform:none;transition:opacity .7s var(--out),transform .8s var(--back);transition-delay:calc(var(--i)*70ms)}
-.card.big{grid-column:span 2;grid-row:span 2}
-.tile{position:relative;aspect-ratio:1;background:var(--tile);overflow:hidden}
-.card.big .tile{aspect-ratio:auto;height:calc(100% - 78px);min-height:300px}
+h2 em.s{color:var(--gold2)}
+.sec .pr b{color:var(--gold2)} .sec .pr s{color:rgba(243,238,228,.5)}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.15),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 34px 60px -28px rgba(0,0,0,.7);border-radius:22px}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(30px,3.6vw,56px)}
+.shead p{font-weight:300;font-size:17px;line-height:1.6;color:rgba(243,238,228,.8);max-width:430px}
+.tile{position:relative;aspect-ratio:1;background:var(--tile);overflow:hidden;border-radius:14px}
 .tile img{position:absolute;inset:9%;width:82%;height:82%;object-fit:contain;mix-blend-mode:multiply;transition:transform .8s var(--out)}
 .tile img.full{inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
-.card:hover .tile img{transform:scale(1.06)}
-.off{position:absolute;left:0;top:14px;background:var(--red);color:#fff;font-size:11.5px;font-weight:600;letter-spacing:.1em;padding:6px 10px 6px 12px;z-index:1}
-.card h3{font-size:15px;font-weight:500;margin:14px 0 4px;line-height:1.25} .card .pr{font-size:20px}
-.card.big h3{font-size:22px} .card.big .pr{font-size:28px}
-.guide .o1{right:3vw;top:60px;width:86px;animation:bob 5s ease-in-out infinite}
-.guide .o2{right:11vw;top:22px;width:54px;animation:bob 7s ease-in-out -2s infinite}
+.off{position:absolute;left:10px;top:10px;background:var(--red);color:#fff;font-size:11.5px;font-weight:600;letter-spacing:.08em;padding:6px 10px;border-radius:99px;z-index:1;box-shadow:0 6px 14px rgba(179,33,43,.45)}
+.drag{cursor:grab;scrollbar-width:none} .drag::-webkit-scrollbar{display:none} .drag.grab{cursor:grabbing;scroll-snap-type:none!important} .drag.grab a{pointer-events:none}
 
-/* ---------- advent ---------- */
-.advent{position:relative;background:var(--pine);color:var(--cream);padding:clamp(70px,9vw,140px) var(--gut);overflow:hidden}
-.advent::before{content:"24";position:absolute;right:-2vw;top:-9vw;font-family:var(--serif);font-style:italic;font-size:46vw;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(217,170,79,.16);pointer-events:none}
-.ahead{position:relative;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(34px,4vw,64px)}
-.ahead .kick{color:var(--gold2);margin-bottom:22px} .advent h2 em.s{color:var(--gold2)}
-.ahead p{font-weight:300;font-size:17px;line-height:1.6;color:rgba(243,238,228,.8);max-width:440px}
-.ahead .note{display:inline-block;margin-top:16px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);border:1px solid rgba(217,170,79,.4);padding:7px 11px}
+/* gift list */
+.guide .bgp{position:absolute;right:0;top:0;bottom:0;width:58%;z-index:-1;opacity:.34;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%);background:none}
+.guide .bgp img{filter:blur(8px) saturate(1.1);transform:scale(1.08)}
+.buds{display:flex;gap:6px;padding:6px;border-radius:99px}
+.bud{padding:13px 22px;border-radius:99px;font-size:14px;font-weight:500;white-space:nowrap;color:rgba(243,238,228,.8);transition:background .4s,color .3s,box-shadow .4s}
+.bud em{font-style:normal;font-size:11px;margin-left:8px;opacity:.6}
+.bud:hover{color:#fff} .bud.on{background:var(--red);color:#fff;box-shadow:0 8px 22px rgba(179,33,43,.5)}
+.cards{display:flex;gap:clamp(12px,1.4vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--gut)*-1);padding:14px var(--gut) 40px}
+.card{flex:0 0 clamp(236px,21.5vw,318px);scroll-snap-align:start;padding:12px 12px 18px;display:flex;flex-direction:column;opacity:0;transform:translateY(40px) rotate(2deg);transition:translate .5s var(--out),box-shadow .5s,border-color .4s}
+.cards.show .card{opacity:1;transform:none;transition:opacity .7s var(--out) calc(var(--i)*70ms),transform .9s var(--back) calc(var(--i)*70ms),translate .5s var(--out),border-color .4s}
+.card:hover{translate:0 -10px;border-color:rgba(240,207,138,.6)} .card:hover .tile img{transform:scale(1.07)}
+.card h3{font-size:16px;font-weight:500;margin:16px 6px 6px;line-height:1.25;flex:1}
+.card .row2{display:flex;justify-content:space-between;align-items:center;margin:0 6px} .card .pr{font-size:23px}
+.card .goi{width:38px;height:38px;border-radius:50%;background:var(--red);display:grid;place-content:center;transition:transform .4s var(--back)} .card:hover .goi{transform:scale(1.14) rotate(-30deg)}
+.card .goi svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.2}
+.guide .o1{right:6vw;top:0;width:76px;animation:bob 5s ease-in-out infinite}
+.guide .o2{right:13vw;top:0;width:50px;animation:bob 7s ease-in-out -2s infinite}
+@keyframes bob{50%{translate:0 -9px}}
+
+/* advent: 24 wrapped gifts */
+.advent::after{content:"24";position:absolute;right:-2vw;top:-9vw;z-index:-1;font-family:var(--serif);font-style:italic;font-size:46vw;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(217,170,79,.14);pointer-events:none}
+.note{display:inline-block;margin-top:16px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);border:1px solid rgba(217,170,79,.4);border-radius:99px;padding:8px 14px}
 .doors{position:relative;display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(8px,1vw,16px)}
-.door{position:relative;aspect-ratio:3/4;perspective:900px;opacity:0;transform:translateY(30px);transition:opacity .7s var(--out),transform .8s var(--out);transition-delay:calc(var(--i)*32ms)}
+.door{position:relative;aspect-ratio:3/4;perspective:900px;opacity:0;transform:translateY(30px) scale(.94);transition:opacity .7s var(--out),transform .8s var(--back);transition-delay:calc(var(--i)*32ms)}
 .doors.in .door{opacity:1;transform:none}
-.door a{position:absolute;inset:0;background:var(--cream);color:var(--ink);display:flex;flex-direction:column;padding:8px 8px 9px;box-shadow:inset 0 0 26px rgba(0,0,0,.22)}
-.door a img{flex:1;min-height:0;width:100%;object-fit:contain;mix-blend-mode:multiply} .door a img.full{object-fit:cover;mix-blend-mode:normal}
+.door a{position:absolute;inset:0;border-radius:12px;background:var(--cream);color:var(--ink);display:flex;flex-direction:column;padding:8px 8px 9px;box-shadow:inset 0 0 26px rgba(0,0,0,.22)}
+.door a img{flex:1;min-height:0;width:100%;object-fit:contain;mix-blend-mode:multiply} .door a img.full{object-fit:cover;mix-blend-mode:normal;border-radius:8px}
 .door a span{font-size:11px;line-height:1.2;font-weight:500;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
-.door a .pr{font-size:15px;margin-top:2px}
-.leaf{position:absolute;inset:0;width:100%;transform-origin:left center;transition:transform 1.05s var(--out),box-shadow .6s;background:linear-gradient(160deg,var(--pine3),#0c3840);display:grid;place-content:center;text-align:center;backface-visibility:hidden}
-.leaf::before{content:"";position:absolute;inset:7px;border:1px solid rgba(217,170,79,.38)} .leaf::after{content:"";position:absolute;inset:12px;border:1px solid rgba(217,170,79,.14)}
-.leaf b{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(26px,3.4vw,54px);line-height:1;color:var(--gold2)}
-.leaf small{font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(243,238,228,.55);margin-top:6px}
-.leaf .knob{position:absolute;right:15px;top:50%;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9b4,var(--gold) 55%,#7d5a1c)}
-.door.open .leaf{transform:rotateY(-108deg);box-shadow:18px 0 30px rgba(0,0,0,.4)}
-.door.locked .leaf{background:linear-gradient(160deg,#0e3c44,#092d34);cursor:not-allowed} .door.locked .leaf b{color:rgba(240,207,138,.42)}
-.door.today .leaf{box-shadow:0 0 0 1.5px var(--gold),0 0 34px rgba(217,170,79,.5)}
+.door a .pr{font-size:15px;margin-top:2px} .door a .pr b{color:var(--teal)} .door a .pr s{color:var(--muted)}
+.leaf{position:absolute;inset:0;width:100%;border-radius:12px;overflow:hidden;transform-origin:left center;transition:transform 1.05s var(--out),box-shadow .6s,filter .4s;display:grid;place-content:center;justify-items:center;backface-visibility:hidden;box-shadow:0 18px 30px -14px rgba(0,0,0,.6);
+  background-color:var(--pp);background-image:var(--pat);background-size:var(--ps,22px 22px)}
+.leaf::before,.leaf::after{content:"";position:absolute;background:var(--rb);box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.leaf::before{left:50%;top:0;bottom:0;width:15%;translate:-50% 0} .leaf::after{top:50%;left:0;right:0;height:11.5%;translate:0 -50%}
+.leaf .tag{position:absolute;z-index:1;left:50%;top:50%;translate:-50% -50%;width:52%;aspect-ratio:1;border-radius:50%;background:var(--paper);display:grid;place-content:center;box-shadow:0 6px 16px rgba(0,0,0,.35),inset 0 0 0 3px var(--paper),inset 0 0 0 4px var(--gold)}
+.leaf .tag b{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(17px,2.1vw,34px);line-height:1;color:var(--red);padding-right:.08em}
+.leaf small{position:absolute;z-index:1;left:0;right:0;bottom:8%;text-align:center;font-size:9px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.door.p0{--pp:#a81d27;--pat:radial-gradient(rgba(255,255,255,.2) 1.4px,transparent 1.9px);--rb:linear-gradient(90deg,#b98a34,#f0cf8a 50%,#b98a34)}
+.door.p1{--pp:#12525c;--pat:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 6px,transparent 6px 14px);--ps:auto;--rb:linear-gradient(90deg,#8a1520,#d6404a 50%,#8a1520)}
+.door.p2{--pp:#efe6d2;--pat:radial-gradient(rgba(27,123,126,.3) 1.4px,transparent 1.9px);--rb:linear-gradient(90deg,#0f5a5c,#2a9a9c 50%,#0f5a5c)} .door.p2 .leaf small{color:var(--pine);text-shadow:none}
+.door.open .leaf{transform:rotateY(-108deg)}
+.door.locked .leaf{filter:saturate(.55) brightness(.62);cursor:not-allowed}
+.door.today .leaf{box-shadow:0 0 0 2px var(--gold2),0 0 40px rgba(240,207,138,.65)}
 .door.today:not(.open) .leaf{animation:pulse 2.2s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 1.5px var(--gold),0 0 10px rgba(217,170,79,.2)}}
+@keyframes pulse{50%{box-shadow:0 0 0 2px var(--gold2),0 0 12px rgba(240,207,138,.25)}}
 .door.no .leaf{animation:no .45s}
 @keyframes no{20%{translate:-5px}45%{translate:5px}70%{translate:-3px}}
-.advent .o3{left:46%;top:70px;width:70px;animation:bob 6s ease-in-out infinite}
-.advent .o4{left:53%;top:132px;width:58px;animation:bob 8s ease-in-out -3s infinite}
+.advent .o3{left:47%;top:0;width:66px;animation:bob 6s ease-in-out infinite}
+.advent .o4{left:54%;top:0;width:54px;animation:bob 8s ease-in-out -3s infinite}
 
-/* ---------- rooms ---------- */
-.rooms{background:var(--cream);padding:clamp(70px,9vw,140px) var(--gut) clamp(40px,5vw,80px)}
-.rooms>.kick{color:var(--teal);margin-bottom:22px}
-.row{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2.4vw,40px);align-items:center;margin-top:clamp(50px,7vw,120px)}
-.row .pic{grid-column:1/8;aspect-ratio:15/11} .row .pic.tall{grid-column:1/6;aspect-ratio:4/5}
-.row .txt{grid-column:8/13;position:relative} .row .pic.tall+.txt{grid-column:7/13}
-.row.flip .pic{grid-column:6/13;order:2} .row.flip .pic.tall{grid-column:8/13} .row.flip .txt{grid-column:1/6;order:1} .row.flip .pic.tall+.txt{grid-column:1/7}
-.pic img{clip-path:inset(0 100% 0 0);transform:scale(1.18);transition:clip-path 1.4s var(--out),transform 1.8s var(--out);height:112%;top:-6%}
-.row.flip .pic img{clip-path:inset(0 0 0 100%)} .pic.tall img{clip-path:inset(100% 0 0 0)}
-.row .pic.in img{clip-path:inset(0);transform:scale(1)}
-.num{font-family:var(--serif);font-style:italic;font-size:clamp(90px,13vw,220px);line-height:.8;color:transparent;-webkit-text-stroke:1.2px var(--teal);display:block;margin-bottom:12px}
-.row h3{font-size:clamp(32px,3.6vw,60px);font-weight:600;letter-spacing:-.035em;line-height:1}
-.row h3 em.s{color:var(--teal)} .row p{margin:18px 0 24px;font-size:17px;font-weight:300;line-height:1.6;color:var(--muted);max-width:430px}
-.links{border-top:1px solid var(--line);max-width:460px}
-.links a{display:flex;justify-content:space-between;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight:500;transition:padding .45s var(--out),color .3s}
-.links a small{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase} .links a:hover{padding-left:12px;color:var(--teal)}
+/* rooms: three panels that open */
+.acc{display:flex;gap:clamp(8px,1vw,16px);height:min(72vh,660px);min-height:480px}
+.pan{position:relative;flex:1;min-width:0;border-radius:22px;overflow:hidden;cursor:pointer;transition:flex 1s var(--out);box-shadow:0 34px 60px -28px rgba(0,0,0,.7)}
+.pan.on{flex:2.9}
+.pan .im{position:absolute;inset:0;background:none} .pan .im img{transition:transform 1.6s var(--out);transform:scale(1.12)} .pan.on .im img{transform:scale(1)}
+.pan::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,24,29,.94) 0,rgba(4,24,29,.5) 42%,rgba(4,24,29,.1) 70%);transition:opacity .8s}
+.pan .nm{position:absolute;z-index:1;left:24px;top:20px;font-family:var(--serif);font-style:italic;font-size:clamp(46px,6vw,96px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.75)}
+.pan .bd{position:absolute;z-index:1;left:26px;right:26px;bottom:26px}
+.pan h3{font-size:clamp(24px,2.6vw,44px);font-weight:600;letter-spacing:-.035em;line-height:1.02} .pan h3 em.s{color:var(--gold2)}
+.pan .more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .9s var(--out),opacity .6s}
+.pan.on .more{grid-template-rows:1fr;opacity:1;transition-delay:.25s}
+.pan .more>div{overflow:hidden;min-width:min(420px,70vw)}
+.pan p{margin:14px 0 18px;font-size:16px;font-weight:300;line-height:1.55;color:rgba(243,238,228,.88);max-width:440px}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{padding:10px 16px;border-radius:99px;font-size:13.5px;font-weight:500;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);transition:background .3s,border-color .3s}
+.links a small{opacity:.6;margin-left:6px;font-size:11px} .links a:hover{background:var(--red);border-color:var(--red)}
 
-/* ---------- showrooms ---------- */
-.rooms2{background:var(--pine2);color:var(--cream);padding:clamp(60px,7vw,110px) 0 clamp(60px,7vw,110px) var(--gut)}
-.rooms2 .hd{display:flex;justify-content:space-between;align-items:end;gap:24px;padding-right:var(--gut);margin-bottom:38px}
-.rooms2 .kick{color:var(--gold2);margin-bottom:20px} .rooms2 h2{font-size:clamp(34px,4.2vw,68px)} .rooms2 h2 em.s{color:var(--gold2)}
+/* showrooms */
+.rooms2{padding-right:0}
+.rooms2 .shead{padding-right:var(--gut)}
 .rooms2 .hrs{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);white-space:nowrap}
-.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gut) 14px 0;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
-.shop{flex:0 0 clamp(250px,24vw,330px);scroll-snap-align:start;border:1px solid var(--lineL);padding:26px 24px 22px;display:flex;flex-direction:column;min-height:250px;transition:background .5s,color .5s,border-color .5s}
-.shop i{font-family:var(--serif);font-size:15px;color:var(--gold2)} .shop h4{font-size:32px;font-weight:500;letter-spacing:-.03em;margin-top:auto}
-.shop p{font-size:13.5px;color:rgba(243,238,228,.65);margin:6px 0 16px} .shop span{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
-.shop:hover{background:var(--cream);color:var(--pine);border-color:var(--cream)} .shop:hover p{color:var(--muted)} .shop:hover span,.shop:hover i{color:var(--teal)}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px var(--gut) 30px 0}
+.shop{position:relative;flex:0 0 clamp(250px,23vw,320px);scroll-snap-align:start;padding:26px 24px 24px;display:flex;flex-direction:column;min-height:270px;transition:translate .5s var(--out),border-color .4s,background .5s}
+.shop i{font-family:var(--serif);font-size:15px;color:var(--gold2)} .shop h4{font-size:34px;font-weight:500;letter-spacing:-.03em;margin-top:auto}
+.shop p{font-size:13.5px;color:rgba(243,238,228,.7);margin:6px 0 18px} .shop span{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);transition:color .3s}
+.shop .lamp{position:absolute;right:22px;top:0;width:30px;height:54px;background:center/contain no-repeat;transition:opacity .4s}
+.shop .lamp.lit{opacity:0;filter:drop-shadow(0 0 18px rgba(255,200,120,.9))} .shop:hover .lamp.lit{opacity:1}
+.shop:hover{translate:0 -8px;border-color:rgba(240,207,138,.6)} .shop:hover span{color:#fff}
 
-/* ---------- closing ---------- */
-.close{position:relative;background:var(--pine);color:var(--cream);text-align:center;padding:clamp(70px,8vw,120px) var(--gut) clamp(60px,7vw,100px);overflow:hidden}
+/* closing */
+.close{text-align:center;padding-bottom:clamp(60px,7vw,100px)}
+canvas.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .wr{position:relative;width:min(580px,88vw);aspect-ratio:1;margin:0 auto 10px;display:grid;place-content:center}
-.wr [data-obj]{inset:0;animation:sway 9s ease-in-out infinite;transform-origin:50% 0} .wr:not(:has(.photo))::before{content:"";position:absolute;inset:6%;border-radius:50%;border:26px solid var(--pine3)}
+.wr [data-obj]{inset:0;animation:sway 9s ease-in-out infinite;transform-origin:50% 0}
 .wr b{position:relative;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(58px,9vw,96px);line-height:1;color:var(--gold2);padding-top:4%}
-.wr small{position:relative;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;margin-top:10px;font-size:9.5px}
-.close h2{font-size:clamp(52px,10.5vw,190px);line-height:.9;position:relative} .close h2 em.s{color:var(--gold2)}
+.wr small{position:relative;letter-spacing:.22em;text-transform:uppercase;margin-top:10px;font-size:9.5px}
+.close h2{font-size:clamp(52px,10.5vw,190px);line-height:.9;position:relative}
 .close .cta{justify-content:center;margin-top:40px;position:relative}
-footer{background:#051b20;color:rgba(243,238,228,.55);font-size:12.5px;letter-spacing:.04em;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px var(--gut)}
+footer{background:#041a1f;color:rgba(243,238,228,.55);font-size:12.5px;letter-spacing:.04em;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px var(--gut)}
 
 /* ---------- small screens ---------- */
 @media (max-width:1340px){header nav{display:none}.ico{margin-left:0}.pill{margin-left:auto}}
@@ -344,16 +351,13 @@ footer{background:#051b20;color:rgba(243,238,228,.55);font-size:12.5px;letter-sp
   .s5 .chip{top:calc(112px + 60vw)}
   .nav{bottom:20px} .index{grid-template-columns:repeat(5,1fr);gap:8px} .index span{display:none} .arr{display:none}
   .cord{right:44px;top:94px} .cord .rope{height:calc(84px + var(--pull,0px))} .cord .lb{font-size:9.5px;letter-spacing:.18em}
-  .guide{grid-template-columns:minmax(0,1fr)} .rail{position:static;min-width:0} .rail .gifts{display:none}
-  .buds{display:flex;gap:8px;overflow-x:auto;border:0;margin:26px calc(var(--gut)*-1) 0;padding:0 var(--gut) 6px;scrollbar-width:none}
-  .bud{display:block;flex:0 0 auto;width:auto;border:1px solid var(--line);padding:11px 16px;white-space:nowrap} .bud i,.bud em{display:none} .bud span{font-size:15px}
-  .bud::before{inset:0} .bud.on{padding-left:16px}
-  .cards{grid-template-columns:repeat(2,1fr)} .card.big{grid-row:auto} .card.big .tile{height:auto;aspect-ratio:16/11;min-height:0} .card h3{font-size:13.5px}.card .pr{font-size:17px}
-  .guide .o1{width:58px;right:14px;top:34px}.guide .o2{display:none}
-  .ahead{grid-template-columns:1fr;gap:18px} .doors{grid-template-columns:repeat(4,1fr)} .door a span{display:none} .door a .pr{font-size:12.5px;text-align:center} .door a .pr s{display:none} .leaf .knob{right:9px;width:6px;height:6px}
+  .shead{display:block} .shead p{font-size:15px;margin-top:16px}
+  .buds{margin-top:22px;overflow-x:auto;scrollbar-width:none;border-radius:18px} .bud{padding:11px 15px;font-size:13.5px} .bud em{display:none}
+  .card{flex-basis:62vw} .guide .o2{display:none} .guide .o1{width:54px;right:14px}
+  .doors{grid-template-columns:repeat(4,1fr)} .door a span{display:none} .door a .pr{font-size:12.5px;text-align:center} .door a .pr s{display:none} .leaf small{font-size:7.5px;letter-spacing:.14em}
   .advent .o3,.advent .o4{display:none}
-  .row,.row.flip{display:block} .row .pic,.row .pic.tall{aspect-ratio:5/4;margin-bottom:22px} .num{font-size:92px}
-  .rooms2 .hd{display:block} .rooms2 .hrs{display:block;margin-top:14px}
+  .acc{flex-direction:column;height:auto;min-height:0} .pan{flex:none;height:112px;transition:height .9s var(--out)} .pan.on{flex:none;height:440px} .pan .nm{font-size:44px;left:18px;top:14px} .pan .bd{left:18px;right:18px;bottom:18px} .pan:not(.on) .bd{bottom:auto;top:26px;left:96px} .pan p{font-size:14.5px}
+  .rooms2 .hrs{display:block;margin-top:14px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}canvas.snow{display:none}}
 </style>
@@ -411,7 +415,7 @@ footer{background:#051b20;color:rgba(243,238,228,.55);font-size:12.5px;letter-sp
       <p class="after" data-a="rise" style="--d:260ms">The sofa everyone ends up on, the table that fits the whole family, the oven that never gets a day off. Everything the season needs, under one roof.</p>
       <div class="cta after" data-a="rise" style="--d:380ms">
         <a class="btn" href="#gifts"><span>Shop the gift list</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn ghost" href="#advent"><span>Open today's door</span></a>
+        <a class="btn ghost" href="#advent"><span>Open today's gift</span></a>
       </div>
     </div>
     <a class="chip after" data-chip="26428" data-label="In this room" data-a="flip" style="--d:520ms"></a>
@@ -496,93 +500,78 @@ footer{background:#051b20;color:rgba(243,238,228,.55);font-size:12.5px;letter-sp
 
 <div class="ribbon"><div id="rib"></div></div>
 
-<section class="guide" id="gifts">
+<section class="sec guide" id="gifts">
+  <div class="bgp" data-img="row-gifts"></div>
   <div class="o1" data-obj="ornaments#1" data-speed=".12"></div>
   <div class="o2" data-obj="ornaments#3" data-speed=".2"></div>
-  <div class="rail" data-watch>
-    <div class="kick">The gift list</div>
-    <h2><span class="ln"><span>Gifts for</span></span><span class="ln" style="--d:90ms"><span><em class="s">every</em> home.</span></span></h2>
-    <div class="buds" id="buds"></div>
-    <div class="gifts" data-obj="gifts"></div>
+  <div class="shead" data-watch>
+    <div>
+      <div class="kick">The gift list</div>
+      <h2><span class="ln"><span>Gifts for</span></span><span class="ln" style="--d:90ms"><span><em class="s">every</em> home.</span></span></h2>
+    </div>
+    <div class="buds glass" id="buds" data-in="rise"></div>
   </div>
-  <div class="cards" id="cards"></div>
+  <div class="cards drag" id="cards"></div>
 </section>
 
-<section class="advent" id="advent">
+<section class="sec alt advent" id="advent">
   <div class="o3" data-obj="ornaments#2" data-speed=".14"></div>
   <div class="o4" data-obj="ornaments#4" data-speed=".24"></div>
-  <div class="ahead" data-watch>
+  <div class="shead" data-watch>
     <div>
       <div class="kick">The advent calendar</div>
-      <h2><span class="ln"><span>Twenty-four doors.</span></span><span class="ln" style="--d:90ms"><span><em class="s">One a day.</em></span></span></h2>
+      <h2><span class="ln"><span>Twenty-four gifts.</span></span><span class="ln" style="--d:90ms"><span><em class="s">One a day.</em></span></span></h2>
     </div>
     <div data-in="rise">
-      <p>A new door opens every morning until Christmas Eve. Behind each one, a piece for the home at its holiday price. Miss a day and it stays open for you.</p>
+      <p>A new gift unwraps every morning until Christmas Eve. Inside each one, a piece for the home at its holiday price. Miss a day and it stays open for you.</p>
       <span class="note" id="note"></span>
     </div>
   </div>
   <div class="doors" id="doors"></div>
 </section>
 
-<section class="rooms" id="rooms">
-  <div class="kick" data-watch>Three rooms, ready</div>
-  <h2 data-watch><span class="ln"><span>The house does</span></span><span class="ln" style="--d:90ms"><span>the <em class="s">hosting.</em></span></span></h2>
-
-  <div class="row">
-    <div class="pic tall" data-img="row-table" data-watch></div>
-    <div class="txt" data-in="rise">
-      <span class="num">01</span>
-      <h3>The longest lunch <em class="s">of the year.</em></h3>
-      <p>Dining sets that seat the cousins too, dinnerware for twenty-four, and cutlery that finally matches.</p>
-      <div class="links">
-        <a href="https://rachidihome.com/product-category/rh-furniture/rh-dining-room/">Dining room <small>108 pieces</small></a>
-        <a href="https://rachidihome.com/product-category/rh-kitchenware-dining/rh-tableware/rh-dinner-sets/">Dinnerware sets <small>19 pieces</small></a>
-        <a href="https://rachidihome.com/product-category/rh-kitchenware-dining/rh-cutlery-utensils/rh-cutlery-sets/">Cutlery sets <small>37 pieces</small></a>
-      </div>
+<section class="sec rooms" id="rooms">
+  <div class="shead" data-watch>
+    <div>
+      <div class="kick">Three rooms, ready</div>
+      <h2><span class="ln"><span>The house does</span></span><span class="ln" style="--d:90ms"><span>the <em class="s">hosting.</em></span></span></h2>
     </div>
+    <p data-in="rise">Pick a room and step inside. Each one is ready for the people who are coming over.</p>
   </div>
-
-  <div class="row flip">
-    <div class="pic" data-img="row-warm" data-watch></div>
-    <div class="txt" data-in="rise">
-      <span class="num">02</span>
-      <h3>The warm <em class="s">corner.</em></h3>
-      <p>An armchair, a blanket and something hot to drink. Add a heater for the mountain evenings, from $15.</p>
-      <div class="links">
-        <a href="https://rachidihome.com/product-category/rh-large-appliances/rh-cooling-heating/rh-heaters/">Heaters <small>26 pieces</small></a>
-        <a href="https://rachidihome.com/product-category/rh-furniture/rh-living-room/rh-armchairs-bergers/">Armchairs &amp; bergères <small>Living room</small></a>
-        <a href="https://rachidihome.com/product-category/rh-furniture/rh-living-room/rh-sectional-sofas/">Corner sofas <small>41 pieces</small></a>
-      </div>
+  <div class="acc" id="acc" data-in="rise">
+    <div class="pan on">
+      <div class="im" data-img="row-table"></div><span class="nm">01</span>
+      <div class="bd"><h3>The longest lunch <em class="s">of the year.</em></h3>
+        <div class="more"><div><p>Dining sets that seat the cousins too, dinnerware for twenty-four, and cutlery that finally matches.</p>
+          <div class="links"><a href="https://rachidihome.com/product-category/rh-furniture/rh-dining-room/">Dining room <small>108</small></a><a href="https://rachidihome.com/product-category/rh-kitchenware-dining/rh-tableware/rh-dinner-sets/">Dinnerware sets <small>19</small></a><a href="https://rachidihome.com/product-category/rh-kitchenware-dining/rh-cutlery-utensils/rh-cutlery-sets/">Cutlery sets <small>37</small></a></div></div></div></div>
     </div>
-  </div>
-
-  <div class="row">
-    <div class="pic tall" data-img="row-gifts" data-watch></div>
-    <div class="txt" data-in="rise">
-      <span class="num">03</span>
-      <h3>Wrapped, <em class="s">and useful.</em></h3>
-      <p>The presents that get used on the 26th: a proper espresso machine, a lamp for the console, a tree that never drops a needle.</p>
-      <div class="links">
-        <a href="https://rachidihome.com/product-category/rh-small-appliances/rh-coffee-beverage/rh-small-appliances-coffee-beverage-coffee-machines/">Coffee machines <small>9 pieces</small></a>
-        <a href="https://rachidihome.com/product-category/rh-accessories-home-decor/">Home decor <small>332 pieces</small></a>
-        <a href="https://rachidihome.com/product-category/rh-accessories-home-decor/rh-planters-greenery/rh-artificial-plants/">Trees &amp; greenery <small>68 pieces</small></a>
-      </div>
+    <div class="pan">
+      <div class="im" data-img="row-warm"></div><span class="nm">02</span>
+      <div class="bd"><h3>The warm <em class="s">corner.</em></h3>
+        <div class="more"><div><p>An armchair, a blanket and something hot to drink. Add a heater for the mountain evenings, from $15.</p>
+          <div class="links"><a href="https://rachidihome.com/product-category/rh-large-appliances/rh-cooling-heating/rh-heaters/">Heaters <small>26</small></a><a href="https://rachidihome.com/product-category/rh-furniture/rh-living-room/rh-armchairs-bergers/">Armchairs</a><a href="https://rachidihome.com/product-category/rh-furniture/rh-living-room/rh-sectional-sofas/">Corner sofas <small>41</small></a></div></div></div></div>
+    </div>
+    <div class="pan">
+      <div class="im" data-img="row-gifts"></div><span class="nm">03</span>
+      <div class="bd"><h3>Wrapped, <em class="s">and useful.</em></h3>
+        <div class="more"><div><p>The presents that get used on the 26th: a proper espresso machine, a lamp for the console, a tree that never drops a needle.</p>
+          <div class="links"><a href="https://rachidihome.com/product-category/rh-small-appliances/rh-coffee-beverage/rh-small-appliances-coffee-beverage-coffee-machines/">Coffee machines <small>9</small></a><a href="https://rachidihome.com/product-category/rh-accessories-home-decor/">Home decor <small>332</small></a><a href="https://rachidihome.com/product-category/rh-accessories-home-decor/rh-planters-greenery/rh-artificial-plants/">Trees &amp; greenery <small>68</small></a></div></div></div></div>
     </div>
   </div>
 </section>
 
-<section class="rooms2" id="showrooms">
-  <div class="hd" data-watch>
+<section class="sec alt rooms2" id="showrooms">
+  <div class="shead" data-watch>
     <div>
       <div class="kick">Six showrooms</div>
       <h2><span class="ln"><span>Come and <em class="s">sit on it</em> first.</span></span></h2>
     </div>
     <span class="hrs">Open 10 AM — 8 PM daily</span>
   </div>
-  <div class="strip" id="strip"></div>
+  <div class="strip drag" id="strip"></div>
 </section>
 
-<section class="close">
+<section class="sec close">
   <canvas class="snow"></canvas>
   <div class="wr"><div data-obj="wreath"></div><b id="days">24</b><small>days to Christmas</small></div>
   <h2 data-watch><span class="ln"><span>See you</span></span><span class="ln" style="--d:90ms"><span><em class="s">at home.</em></span></span></h2>
@@ -623,20 +612,20 @@ function tick() {
 }
 tick(); setInterval(tick, 1000)
 
-/* ---- realistic string of lights: glass bulbs on a sagging wire, casting colour onto the frosted header ---- */
+/* ---- string of lights: Gemini-photographed glass bulbs on a sagging wire, casting colour onto the frosted header ---- */
 function lights() {
-  const box = $('#lights'), w = box.clientWidth, seg = w < 700 ? 78 : 112, n = Math.ceil(w / seg), sag = 19
-  const cols = ['#ff4638', '#ffd27a', '#2fd4c9', '#fff1d0', '#ffad42']
+  const box = $('#lights'), w = box.clientWidth, small = w < 700, seg = small ? 104 : 138, n = Math.ceil(w / seg), sag = 20
+  const cols = ['#ff3b30', '#ffe6b5', '#2fd4b0', '#ff9a3c', '#ffc93c'], ts = small ? [0.25, 0.75] : [0.17, 0.5, 0.83]
   let d = 'M0 0', html = '', cast = [], k = 0
   for (let i = 0; i < n; i++) {
     const x0 = i * seg; d += ` Q${x0 + seg / 2} ${sag * 2} ${x0 + seg} 0`
-    for (const t of [0.18, 0.5, 0.82]) {
-      const x = x0 + seg * t, y = sag * 4 * t * (1 - t), c = cols[k % cols.length], tw = k % 4 === 1
-      html += `<i class="b${tw ? ' tw' : ''}" style="left:${x.toFixed(1)}px;top:${(y - 1).toFixed(1)}px;--c:${c};--i:${k};--r:${((0.5 - t) * 34 + ((k * 37) % 9) - 4).toFixed(1)}deg;--f:${2.6 + (k % 5) * 0.5}s;--t:${-(k % 7) * 0.4}s"></i>`
-      cast.push(`radial-gradient(${w < 700 ? 54 : 74}px 62px at ${x.toFixed(0)}px 108%, ${c}aa, transparent 72%)`); k++
+    for (const t of ts) {
+      const x = x0 + seg * t, y = sag * 4 * t * (1 - t), v = k % 5, c = cols[v]
+      html += `<i class="b${k % 5 === 2 ? ' tw' : ''}" style="left:${x.toFixed(1)}px;top:${(y - 3).toFixed(1)}px;--c:${c};--i:${k};--r:${((0.5 - t) * 26 + ((k * 37) % 9) - 4).toFixed(1)}deg;--f:${3 + (k % 4) * 0.7}s;--t:${-(k % 7) * 0.5}s;background-image:url(img/bulb-off-${v + 1}.webp)"><b style="background-image:url(img/bulb-on-${v + 1}.webp)"></b></i>`
+      cast.push(`radial-gradient(${small ? 60 : 84}px 66px at ${x.toFixed(0)}px 112%, ${c}b0, transparent 72%)`); k++
     }
   }
-  box.innerHTML = `<svg><path d="${d}" fill="none" stroke="#06231c" stroke-width="1.8"/><path d="${d}" fill="none" stroke="rgba(120,190,160,.35)" stroke-width=".6" transform="translate(0 -.6)"/></svg>` + html
+  box.innerHTML = `<svg><path d="${d}" fill="none" stroke="#06231c" stroke-width="2.2"/><path d="${d}" fill="none" stroke="rgba(110,180,150,.4)" stroke-width=".7" transform="translate(0 -.7)"/></svg>` + html
   $('#cast').style.backgroundImage = cast.join(',')
 }
 lights(); addEventListener('resize', () => { clearTimeout(lights.t); lights.t = setTimeout(lights, 200) })
@@ -733,42 +722,51 @@ for (const c of $$('canvas.snow')) {
 }
 
 /* ---- ribbon ---- */
-{ const items = ['Cash on delivery', 'Six showrooms across Lebanon', 'Open 10 AM — 8 PM daily', 'Twenty-four doors, one a day']; const h = items.map((t) => `<span>${t}</span>`).join(''); $('#rib').innerHTML = h + h + h + h }
+{ const items = ['Cash on delivery', 'Six showrooms across Lebanon', 'Open 10 AM — 8 PM daily', 'Twenty-four gifts, one a day']; const h = items.map((t) => `<span>${t}</span>`).join(''); $('#rib').innerHTML = h + h + h + h }
 
-/* ---- gift guide ---- */
+/* ---- gift list ---- */
 const BUDGETS = [['Under $50', (p) => p.p < 50], ['$50 to $150', (p) => p.p >= 50 && p.p <= 150], ['$150 to $500', (p) => p.p > 150 && p.p <= 500], ['The big gesture', (p) => p.p > 500]]
 const buds = $('#buds'), cards = $('#cards')
-buds.innerHTML = BUDGETS.map(([n, f], i) => `<button class="bud"><i>0${i + 1}</i><span>${n}</span><em>${P.filter(f).length} gifts</em></button>`).join('')
+buds.innerHTML = BUDGETS.map(([n, f]) => `<button class="bud">${n}<em>${P.filter(f).length}</em></button>`).join('')
 function budget(i) {
   $$('.bud', buds).forEach((b, k) => b.classList.toggle('on', k === i))
-  const list = P.filter(BUDGETS[i][1]).slice(0, 7), big = list.reduce((a, b) => (off(b) > off(a) ? b : a), list[0])
-  const order = [big, ...list.filter((p) => p !== big)]
-  cards.classList.remove('show')
-  cards.innerHTML = order.map((p, k) => `<a class="card${k ? '' : ' big'}" style="--i:${k}" href="${SITE + p.u}"><div class="tile">${off(p) ? `<span class="off">−${off(p)}%</span>` : ''}${pimg(p)}</div><h3>${p.n}</h3><div class="pr">${price(p)}</div></a>`).join('')
+  const list = P.filter(BUDGETS[i][1]).sort((a, b) => off(b) - off(a))
+  cards.classList.remove('show'); cards.scrollLeft = 0
+  cards.innerHTML = list.map((p, k) => `<a class="card glass" style="--i:${k}" href="${SITE + p.u}"><div class="tile">${off(p) ? `<span class="off">−${off(p)}%</span>` : ''}${pimg(p)}</div><h3>${p.n}</h3><div class="row2"><div class="pr">${price(p)}</div><span class="goi"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>`).join('')
   void cards.offsetWidth; cards.classList.add('show')
 }
 $$('.bud', buds).forEach((b, i) => b.addEventListener('click', () => budget(i))); budget(0)
 
-/* ---- advent calendar ---- */
+/* ---- advent calendar: 24 wrapped gifts ---- */
 {
   const q = new URLSearchParams(location.search), now = new Date(); let day, preview = false
   if (q.has('day')) day = Math.max(0, Math.min(24, +q.get('day') || 0)); else if (now.getMonth() === 11) day = Math.min(24, now.getDate()); else { day = 9; preview = true }
   const sale = P.filter((p) => p.w > p.p).sort((a, b) => a.p - b.p), list = [byId(17120), ...sale.slice(0, 6), byId(4475), ...sale.slice(6)].slice(0, 24)
   const doors = $('#doors')
-  doors.innerHTML = list.map((p, i) => { const d = i + 1, st = d > day ? 'locked' : d === day ? 'today' : ''; return `<div class="door ${st}" style="--i:${i}"><a href="${SITE + p.u}" tabindex="-1">${pimg(p)}<span>${p.n}</span><div class="pr">${price(p)}</div></a><button class="leaf" aria-label="Door ${d}"><b>${String(d).padStart(2, '0')}</b><small>${d > day ? 'Dec ' + d : 'Open me'}</small><i class="knob"></i></button></div>` }).join('')
+  doors.innerHTML = list.map((p, i) => { const d = i + 1, st = d > day ? 'locked' : d === day ? 'today' : ''; return `<div class="door p${(i + Math.floor(i / 8)) % 3} ${st}" style="--i:${i}"><a href="${SITE + p.u}" tabindex="-1">${pimg(p)}<span>${p.n}</span><div class="pr">${price(p)}</div></a><button class="leaf" aria-label="Gift ${d}"><span class="tag"><b>${String(d).padStart(2, '0')}</b></span><small>${d > day ? 'Dec ' + d : 'Open me'}</small></button></div>` }).join('')
   $$('.door', doors).forEach((el, i) => $('.leaf', el).addEventListener('click', () => {
     if (i + 1 > day) { el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); return }
     el.classList.toggle('open')
   }))
-  doors.addEventListener('click', (e) => { const d = e.target.closest('.door.open a'); if (!d) return; if (e.target.closest('.pr,span,img') === null) { e.preventDefault(); d.parentElement.classList.remove('open') } })
-  $('#note').textContent = preview ? `Preview · shown as ${day} December` : day ? `Today is door ${day}` : 'First door opens 1 December'
+  $('#note').textContent = preview ? `Preview · shown as ${day} December` : day ? `Today is gift ${day}` : 'First gift opens 1 December'
   new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); doors.classList.add('in'); $$('.door', doors).slice(0, day).forEach((el, k) => { if (k >= day - 3) setTimeout(() => el.classList.add('open'), 1100 + (k - (day - 3)) * 260) }) }, { threshold: 0.25 }).observe(doors)
 }
+
+/* ---- rooms accordion ---- */
+{ const pans = $$('#acc .pan'), set = (p) => pans.forEach((x) => x.classList.toggle('on', x === p)); pans.forEach((p) => { p.addEventListener('mouseenter', () => set(p)); p.addEventListener('click', () => set(p)) }) }
 
 /* ---- showrooms ---- */
 {
   const S = [['Jamous', 'Baabda', 'Rachidi+Home/@33.8481075,35.5187516,17z'], ['Jnah', 'Beirut', 'Rachidi+Home+-+Jnah/@33.8652086,35.4874414,17z'], ['Sin El Fil', 'Metn', 'Rachidi+Home+-+Sin+El+Fil/@33.8685576,35.5355999,17z'], ['Halat', 'Jbeil', 'Rachidi+Home+-+Halat/@34.0896398,35.6490591,17z'], ['Zahle', 'Bekaa', 'Rachidi+Home+-+Zahle/@33.8391499,35.9192555,17z'], ['Sarafand', 'South', 'Rachidi+Home+-+Sarafand/@33.4673974,35.3041365,17z']]
-  $('#strip').innerHTML = S.map(([n, a, m], i) => `<a class="shop" href="https://www.google.com/maps/place/${m}" target="_blank" rel="noopener" data-in="rise" style="--d:${i * 70}ms"><i>0${i + 1}</i><h4>${n}</h4><p>${a} · 10 AM — 8 PM daily</p><span>Directions →</span></a>`).join('')
+  $('#strip').innerHTML = S.map(([n, a, m], i) => `<a class="shop glass" href="https://www.google.com/maps/place/${m}" target="_blank" rel="noopener" data-in="rise" style="--d:${i * 70}ms"><u class="lamp" style="background-image:url(img/bulb-off-${i % 5 + 1}.webp)"></u><u class="lamp lit" style="background-image:url(img/bulb-on-${i % 5 + 1}.webp)"></u><i>0${i + 1}</i><h4>${n}</h4><p>${a} · 10 AM — 8 PM daily</p><span>Directions →</span></a>`).join('')
+}
+
+/* ---- drag to scroll the card rows with a mouse ---- */
+for (const el of $$('.drag')) { let x0 = null, s0 = 0, moved = 0
+  el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; x0 = e.clientX; s0 = el.scrollLeft; moved = 0 })
+  addEventListener('pointermove', (e) => { if (x0 === null) return; moved = Math.abs(e.clientX - x0); if (moved > 6) el.classList.add('grab'); el.scrollLeft = s0 - (e.clientX - x0) })
+  addEventListener('pointerup', () => { if (x0 === null) return; x0 = null; setTimeout(() => el.classList.remove('grab'), 0) })
+  el.addEventListener('click', (e) => { if (moved > 6) e.preventDefault() }, true)
 }
 
 /* ---- scroll reveals + parallax ---- */

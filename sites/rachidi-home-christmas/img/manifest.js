@@ -99,5 +99,22 @@ window.WS_IMG = {
   "src": "img/hero-living-off-tall.webp",
   "w": 1080,
   "h": 1920
- }
+ },
+ "bulbs": [
+  {
+   "src": "img/bulbs-1.webp",
+   "w": 360,
+   "h": 299
+  },
+  {
+   "src": "img/bulbs-2.webp",
+   "w": 222,
+   "h": 360
+  },
+  {
+   "src": "img/bulbs-3.webp",
+   "w": 360,
+   "h": 293
+  }
+ ]
 }
