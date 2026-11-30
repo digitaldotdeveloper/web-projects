@@ -60,24 +60,9 @@ html.loading{overflow:hidden}
 #loader .lc i{display:block;width:min(240px,50vw);height:1px;margin:18px auto 0;background:var(--line);position:relative;overflow:hidden}
 #loader .lc i{width:100%}
 #loader .lc i::after{content:"";position:absolute;inset:0;background:var(--red);transform:scaleX(var(--p,0));transform-origin:left;transition:transform .25s linear}
-#loader.done .bow{transform:translateX(150px) scale(0) rotate(50deg);opacity:0;animation:none}
+#loader.done .bow{transform:scale(0) rotate(-40deg);opacity:0;animation:none}
 #loader.done .lc{opacity:0;transform:translateY(20px);animation:none}
 #loader.done .rb.h{transform:scaleX(0)} #loader.done .rb.v{transform:scaleY(0)}
-/* Santa: tugs the ribbon while the page loads, then leaps for the string of lights */
-#sfly{position:absolute;left:calc(50% + clamp(104px,12vw,164px));top:36%;--h:clamp(250px,47vh,440px);height:var(--h);margin-top:calc(var(--h) * -.282);transform:translateX(75vw);transition:transform .95s cubic-bezier(.2,.85,.3,1.08) .3s;will-change:transform}
-#sfly.in{transform:none}
-#sfly .bd{position:relative;height:100%;transform-origin:62% 100%}
-#sfly.in .bd{animation:tug .95s ease-in-out 1.2s infinite}
-#sfly img{height:100%;width:auto;max-width:none;filter:drop-shadow(0 16px 18px rgba(0,0,0,.4))}
-#sfly .j{display:none}
-#sfly .tl{position:absolute;right:calc(100% - 5px);top:28.2%;width:clamp(112px,12.6vw,172px);height:calc(var(--h) * .03);translate:0 -50%;border-radius:3px;background:linear-gradient(180deg,#b02a33,#8c1820 55%,#5f0d14);box-shadow:0 3px 8px rgba(0,0,0,.3)}
-#sfly .sh{position:absolute;left:8%;right:0;bottom:-3%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.42),transparent);z-index:-1}
-@keyframes tug{0%,100%{transform:none}50%{transform:translateX(13px) rotate(3.2deg)}}
-#loader.tug .bow{animation:bowt .95s ease-in-out 1.2s infinite}
-@keyframes bowt{0%,100%{translate:-50% -52%;scale:1}50%{translate:calc(-50% + 9px) -52%;scale:1.06 .96}}
-#sfly.yank .bd{animation:none;transform:translateX(46px) rotate(9deg);transition:transform .3s cubic-bezier(.3,0,.2,1.4)}
-#sfly.air .a,#sfly.air .tl,#sfly.air .sh{display:none} #sfly.air .j{display:block}
-#sfly.air .bd{animation:none;transition:none;transform:none;transform-origin:50% 0}
 #loader.done .lh.l{transform:translateX(-101%)} #loader.done .lh.r{transform:translateX(101%)}
 
 /* ---------- frosted glass header, lit by the string of lights ---------- */
@@ -109,14 +94,6 @@ html.lit .cast{opacity:1}
 .b::after{content:"";position:absolute;left:50%;top:62%;width:130px;height:130px;margin:-65px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 60%,transparent),transparent 66%);opacity:0;transition:opacity 1.3s var(--dl);mix-blend-mode:screen;pointer-events:none}
 html.lit .b b{opacity:1} html.lit .b::after{opacity:.7}
 html.lit .b.tw b{animation:flick var(--f) ease-in-out var(--t) infinite}
-/* Santa swinging from the wire */
-.santa{position:absolute;z-index:3;left:var(--sx,62%);top:calc(100% + var(--sy,26px));height:clamp(150px,26vh,240px);translate:-50% -3.5%;transform-origin:50% 4%;opacity:0;visibility:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 16px 14px rgba(0,0,0,.4)) brightness(.55) saturate(.75);transition:filter 3.2s ease 1.2s,scale .7s var(--out)}
-.santa img{height:100%;width:auto;max-width:none;pointer-events:none;user-select:none}
-.santa.in{opacity:1;visibility:visible}
-.santa.idle{animation:sway 2.9s ease-in-out infinite alternate}
-@keyframes sway{from{rotate:6deg}to{rotate:-6deg}}
-html.lit .santa{filter:drop-shadow(0 16px 14px rgba(0,0,0,.4)) brightness(1) saturate(1)}
-.hdr.solid .santa{scale:.74}
 @keyframes flick{0%,100%{opacity:1}44%{opacity:.45}52%{opacity:.85}}
 
 /* ---------- hero slider: five layouts, five transitions ---------- */
@@ -373,7 +350,6 @@ footer{background:#041a1f;color:rgba(243,238,228,.55);font-size:12.5px;letter-sp
   .s5 .c1{left:var(--gut);right:var(--gut);width:auto;top:112px} .s5 .c2{right:auto;left:calc(var(--gut) + 8px);bottom:auto;top:calc(112px + 46vw);width:28vw} .s5 .c3{display:none}
   .s5 .chip{top:calc(112px + 60vw)}
   .nav{bottom:20px} .index{grid-template-columns:repeat(5,1fr);gap:8px} .index span{display:none} .arr{display:none}
-  #loader .rb.v,#loader .bow,#loader .lc{left:31%} #sfly{left:calc(31% + 98px);--h:218px} .santa{height:168px}
   .cord{right:44px;top:94px} .cord .rope{height:calc(84px + var(--pull,0px))} .cord .lb{font-size:9.5px;letter-spacing:.18em}
   .shead{display:block} .shead p{font-size:15px;margin-top:16px}
   .buds{margin-top:22px;overflow-x:auto;scrollbar-width:none;border-radius:18px} .bud{padding:11px 15px;font-size:13.5px} .bud em{display:none}
@@ -389,7 +365,6 @@ footer{background:#041a1f;color:rgba(243,238,228,.55);font-size:12.5px;letter-sp
 <body>
 <div id="loader" aria-hidden="true">
   <div class="lh l"></div><div class="lh r"></div><div class="rb v"></div><div class="rb h"></div>
-  <div id="sfly"><div class="bd"><i class="sh"></i><i class="tl"></i><img class="a" src="img/santa-pull.webp" alt=""><img class="j" src="img/santa-hang.webp" alt=""></div></div>
   <svg class="bow" viewBox="0 0 300 220"><defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6404a"/><stop offset=".55" stop-color="#b3212b"/><stop offset="1" stop-color="#8a1520"/></linearGradient></defs>
     <path d="M150 96 C120 150 96 190 84 214 L112 200 L128 218 C136 180 146 140 150 96Z" fill="#8a1520"/><path d="M150 96 C180 150 204 190 216 214 L188 200 L172 218 C164 180 154 140 150 96Z" fill="#9c1a24"/>
     <path d="M150 92 C110 20 30 6 14 52 C0 96 60 132 150 96Z" fill="url(#bg1)" stroke="rgba(240,207,138,.6)" stroke-width="1.5"/><path d="M150 92 C190 20 270 6 286 52 C300 96 240 132 150 96Z" fill="url(#bg1)" stroke="rgba(240,207,138,.6)" stroke-width="1.5"/>
@@ -424,7 +399,6 @@ footer{background:#041a1f;color:rgba(243,238,228,.55);font-size:12.5px;letter-sp
     </div>
     <span class="burger"></span>
     <div class="lights" id="lights"></div>
-    <div class="santa" id="santa" title="Give Santa a push"><img src="img/santa-hang.webp" alt="Santa Claus swinging from the Christmas lights"></div>
   </header>
 </div>
 
@@ -641,22 +615,19 @@ tick(); setInterval(tick, 1000)
 /* ---- string of lights: Gemini-photographed glass bulbs on a sagging wire, casting colour onto the frosted header ---- */
 function lights() {
   const box = $('#lights'), w = box.clientWidth, small = w < 700, seg = small ? 104 : 138, n = Math.ceil(w / seg), sag = 20
-  // Santa hangs between two bulbs and his weight pulls that span of wire down
-  const si = Math.min(n - 1, Math.floor(w * (small ? 0.5 : 0.63) / seg)), st = small ? 0.5 : 0.35, sx = (si + st) * seg, dip = 10
-  const yAt = (i, t) => sag * 4 * t * (1 - t) + (i === si ? dip * (t < st ? t / st : (1 - t) / (1 - st)) : 0)
+  const cr = $('#cord').getBoundingClientRect(), sx = cr.left + cr.width / 2 - box.getBoundingClientRect().left   // the lights come on one after another, outwards from the cord
   const cols = ['#ff3b30', '#ffe6b5', '#2fd4b0', '#ff9a3c', '#ffc93c'], ts = small ? [0.25, 0.75] : [0.17, 0.5, 0.83]
   let d = 'M0 0', html = '', cast = [], k = 0
   for (let i = 0; i < n; i++) {
-    const x0 = i * seg; if (i === si) for (let j = 1; j <= 20; j++) d += ` L${(x0 + seg * j / 20).toFixed(1)} ${yAt(i, j / 20).toFixed(1)}`; else d += ` Q${x0 + seg / 2} ${sag * 2} ${x0 + seg} 0`
+    const x0 = i * seg; d += ` Q${x0 + seg / 2} ${sag * 2} ${x0 + seg} 0`
     for (const t of ts) {
-      const x = x0 + seg * t, y = yAt(i, t), v = k % 5, c = cols[v]
+      const x = x0 + seg * t, y = sag * 4 * t * (1 - t), v = k % 5, c = cols[v]
       html += `<i class="b${k % 5 === 2 ? ' tw' : ''}" style="left:${x.toFixed(1)}px;top:${(y - 3).toFixed(1)}px;--c:${c};--dl:${(Math.abs(x - sx) / w * 4.2).toFixed(2)}s;--r:${((0.5 - t) * 26 + ((k * 37) % 9) - 4).toFixed(1)}deg;--f:${3 + (k % 4) * 0.7}s;--t:${-(k % 7) * 0.5}s;background-image:url(img/bulb-off-${v + 1}.webp)"><b style="background-image:url(img/bulb-on-${v + 1}.webp)"></b></i>`
       cast.push(`radial-gradient(${small ? 60 : 84}px 66px at ${x.toFixed(0)}px 112%, ${c}b0, transparent 72%)`); k++
     }
   }
   box.innerHTML = `<svg><path d="${d}" fill="none" stroke="#06231c" stroke-width="2.2"/><path d="${d}" fill="none" stroke="rgba(110,180,150,.4)" stroke-width=".7" transform="translate(0 -.7)"/></svg>` + html
   $('#cast').style.backgroundImage = cast.join(',')
-  box.parentNode.style.setProperty('--sx', sx.toFixed(1) + 'px'); box.parentNode.style.setProperty('--sy', yAt(si, st).toFixed(1) + 'px'); lights.sx = sx
 }
 lights(); addEventListener('resize', () => { clearTimeout(lights.t); lights.t = setTimeout(lights, 200) })
 { const hd = $('#hd'), on = () => { hd.classList.toggle('scrolled', scrollY > 40); hd.classList.toggle('solid', scrollY > innerHeight - 130) }; addEventListener('scroll', on, { passive: true }); on() }
@@ -723,39 +694,18 @@ function light(on) {
   cord.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pull = 46; spring(); light(!root.classList.contains('lit')) } })
 }
 
-/* ---- Santa on the wire: a damped swing that settles into a slow sway; click him for another push ---- */
-const santa = $('#santa')
-function swing(a = 24) {
-  const from = parseFloat(getComputedStyle(santa).rotate) || 0
-  santa.classList.remove('idle'); santa.getAnimations().forEach((x) => x.cancel())
-  santa.animate([from / a, -1, 0.78, -0.6, 0.46, -0.36, 0.3, -0.26, 0.25].map((m) => ({ rotate: (m * a).toFixed(1) + 'deg', easing: 'ease-in-out' })), { duration: 6200 }).finished.then(() => santa.classList.add('idle'), () => {})
-  $('#lights').animate([0, 7, -3, 2, -1, 0].map((y) => ({ translate: `0 ${y}px` })), { duration: 1500, easing: 'ease-out' })
-  for (const b of $$('#lights .b')) { const k = 16 * Math.exp(-Math.abs(parseFloat(b.style.left) - lights.sx) / 240); if (k > 0.7) b.animate([0, k, -k * 0.7, k * 0.45, -k * 0.25, 0].map((r) => ({ transform: `rotate(${r.toFixed(1)}deg)`, easing: 'ease-in-out' })), { duration: 2800 }) }
-}
-santa.addEventListener('click', () => swing(20))
-
 /* ---- loader: counts real image + font loading, then unties the ribbon and opens the wrapping ---- */
 {
-  const L = $('#loader'), q = location.search, fly = $('#sfly'), start = () => { slides[0].classList.add('on'); if (/[?&]rec\b/.test(q)) { santa.classList.add('in', 'idle'); if (!/[?&]dark\b/.test(q)) light(true) } }
-  // Santa catches the wire: he swings, the bulbs come on one after another outwards from his hands, then the room warms up
-  const grab = () => { fly.remove(); santa.classList.add('in'); swing(24); setTimeout(() => light(true), 450) }
-  const jump = () => {
-    fly.classList.remove('yank'); fly.classList.add('air')
-    const bd = $('.bd', fly), r = bd.getBoundingClientRect(), s = santa.getBoundingClientRect(), k = s.height / r.height
-    const dx = s.left + s.width / 2 - (r.left + r.width / 2), dy = s.top - r.top
-    fly.animate([{ translate: '0 0' }, { translate: `${dx}px 0` }], { duration: 900, easing: 'cubic-bezier(.35,0,.55,1)', fill: 'forwards' })
-    bd.animate([{ transform: 'translateY(26px) scale(1.04,.9)', easing: 'cubic-bezier(.2,.8,.3,1)' }, { transform: `translateY(${dy - 46}px) scale(${k}) rotate(-7deg)`, offset: 0.8, easing: 'ease-in' }, { transform: `translateY(${dy}px) scale(${k})` }], { duration: 900, fill: 'forwards' }).finished.then(grab)
-  }
-  const open = () => { if (open.x) return; open.x = 1; fly.classList.add('yank'); setTimeout(() => { L.classList.add('done'); root.classList.remove('loading') }, 300); setTimeout(jump, 620); setTimeout(start, 1000); setTimeout(() => L.remove(), 2400) }   // one last tug, the bow comes off, the wrapping opens and he jumps
+  const L = $('#loader'), q = location.search, start = () => { slides[0].classList.add('on'); if (/[?&]rec\b/.test(q)) { if (!/[?&]dark\b/.test(q)) light(true) } else setTimeout(() => light(true), 1400) }   // the lights come on by themselves, slowly, just after the wrapping opens
+  const open = () => { if (L.classList.contains('done')) return; L.classList.add('done'); root.classList.remove('loading'); setTimeout(start, 700); setTimeout(() => L.remove(), 1900) }
   if (/[?&]rec\b/.test(q)) { L.remove(); root.classList.remove('loading'); requestAnimationFrame(start) }
   else {
-    const need = [...$$('.s1 .ph img, header img, #sfly img')], t0 = performance.now(); let got = 0, fonts = 0, shown = 0
-    requestAnimationFrame(() => { fly.classList.add('in'); L.classList.add('tug') })
+    const need = [...$$('.s1 .ph img, header img')], t0 = performance.now(); let got = 0, fonts = 0, shown = 0
     const total = need.length + 1
     need.forEach((im) => { if (im.complete) got++; else { im.addEventListener('load', () => got++); im.addEventListener('error', () => got++) } })
     document.fonts.ready.then(() => (fonts = 1))
     ;(function step() {
-      const el = performance.now() - t0, real = el > 8000 ? 1 : (got + fonts) / total, cap = Math.min(1, el / 3600)   // never faster than 3.6 s (Santa needs time to walk in and tug), never stuck past 8 s
+      const el = performance.now() - t0, real = el > 8000 ? 1 : (got + fonts) / total, cap = Math.min(1, el / 2000)   // never faster than 2 s, never stuck past 8 s
       shown += (Math.min(real, cap) - shown) * 0.12; if (Math.min(real, cap) === 1 && shown > 0.985) shown = 1
       $('#lp').textContent = Math.round(shown * 100); $('.lc i', L).style.setProperty('--p', shown.toFixed(3))
       shown < 1 ? requestAnimationFrame(step) : setTimeout(open, 260)
