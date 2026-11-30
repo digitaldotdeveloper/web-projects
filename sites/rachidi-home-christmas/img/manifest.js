@@ -1,0 +1,93 @@
+window.WS_IMG = {
+ "hero-living": {
+  "wide": {
+   "src": "img/hero-living-wide.webp",
+   "w": 1920,
+   "h": 1080
+  },
+  "tall": {
+   "src": "img/hero-living-tall.webp",
+   "w": 1080,
+   "h": 1920
+  },
+  "flat": "#6a6d6f"
+ },
+ "hero-table": {
+  "wide": {
+   "src": "img/hero-table-wide.webp",
+   "w": 1920,
+   "h": 1080
+  },
+  "tall": {
+   "src": "img/hero-table-tall.webp",
+   "w": 1080,
+   "h": 1920
+  },
+  "flat": "#212d21"
+ },
+ "hero-kitchen": {
+  "wide": {
+   "src": "img/hero-kitchen-wide.webp",
+   "w": 1920,
+   "h": 1080
+  },
+  "tall": {
+   "src": "img/hero-kitchen-tall.webp",
+   "w": 1080,
+   "h": 1920
+  },
+  "flat": "#17241b"
+ },
+ "row-table": {
+  "src": "img/row-table.webp",
+  "w": 1200,
+  "h": 1500
+ },
+ "row-warm": {
+  "src": "img/row-warm.webp",
+  "w": 1500,
+  "h": 1100
+ },
+ "row-gifts": {
+  "src": "img/row-gifts.webp",
+  "w": 1200,
+  "h": 1500
+ },
+ "branch": {
+  "src": "img/branch.webp",
+  "w": 1283,
+  "h": 530
+ },
+ "gifts": {
+  "src": "img/gifts.webp",
+  "w": 673,
+  "h": 855
+ },
+ "ornaments": [
+  {
+   "src": "img/ornaments-1.webp",
+   "w": 243,
+   "h": 294
+  },
+  {
+   "src": "img/ornaments-2.webp",
+   "w": 245,
+   "h": 295
+  },
+  {
+   "src": "img/ornaments-3.webp",
+   "w": 278,
+   "h": 294
+  },
+  {
+   "src": "img/ornaments-4.webp",
+   "w": 244,
+   "h": 293
+  }
+ ],
+ "wreath": {
+  "src": "img/wreath.webp",
+  "w": 870,
+  "h": 908
+ }
+}
