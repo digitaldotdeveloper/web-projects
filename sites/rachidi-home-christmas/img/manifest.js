@@ -10,7 +10,7 @@ window.WS_IMG = {
    "w": 1080,
    "h": 1920
   },
-  "flat": "#6a6d6f"
+  "flat": "#334b4a"
  },
  "hero-table": {
   "wide": {
@@ -23,7 +23,7 @@ window.WS_IMG = {
    "w": 1080,
    "h": 1920
   },
-  "flat": "#212d21"
+  "flat": "#2d4438"
  },
  "hero-kitchen": {
   "wide": {
@@ -36,7 +36,7 @@ window.WS_IMG = {
    "w": 1080,
    "h": 1920
   },
-  "flat": "#17241b"
+  "flat": "#637f84"
  },
  "row-table": {
   "src": "img/row-table.webp",
