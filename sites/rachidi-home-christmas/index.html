@@ -127,7 +127,10 @@ html.lit .b.tw b{animation:flick var(--f) ease-in-out var(--t) infinite}
 .pr b{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--teal)} .pr s{font-size:.72em;color:var(--muted);margin-left:8px}
 
 /* 01 full-bleed room — the lights switch it on */
-.s1 .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,28,34,.9) 0,rgba(6,28,34,.62) 30%,transparent 60%),linear-gradient(0deg,rgba(6,28,34,.78) 0,transparent 36%)}
+.s1 .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(122,15,25,.97) 0,rgba(170,30,41,.95) 24%,rgba(164,28,39,.9) 39%,rgba(140,20,30,.26) 49%,transparent 57%),linear-gradient(0deg,rgba(6,28,34,.62) 0,transparent 30%);transition:filter 3.4s ease 1.2s}
+html:not(.lit) .s1 .scrim{filter:brightness(.28) saturate(.6);transition:filter 1.2s}
+.s1 .btn:not(.ghost){background:var(--cream);color:var(--red2);border-color:var(--cream)} .s1 .btn:not(.ghost)::before{background:var(--pine)} .s1 .btn:not(.ghost):hover{color:#fff;border-color:var(--pine)}
+.s1 .btn.ghost{border-color:rgba(255,255,255,.5)} .s1 .btn.ghost::before{background:var(--cream)} .s1 .btn.ghost:hover{color:var(--red2);border-color:var(--cream)}
 .s1 .ph.onp{opacity:0;transition:opacity 1.9s ease .2s} html.lit .s1 .ph.onp{opacity:1;transition:opacity 4s ease 1.7s}
 .s1 .ph.dim img{filter:brightness(.3) saturate(.5) contrast(1.1)}
 .s1 .branch{z-index:2;left:-4vw;top:74px;width:min(40vw,660px);transform-origin:20% 0;animation:sway 7s ease-in-out infinite}
@@ -337,7 +340,7 @@ footer{background:#041a1f;color:rgba(243,238,228,.55);font-size:12.5px;letter-sp
   .copy,.s2 .copy,.s4 .copy,.s5 .copy{left:var(--gut);right:var(--gut);bottom:86px;max-width:none;width:auto}
   .copy .kick{margin-bottom:14px;font-size:10.5px} .copy p{font-size:14.5px;margin-top:14px;max-width:none} .cta{margin-top:18px} .btn{padding:14px 20px;font-size:11.5px} .btn.ghost{display:none}
   .glow{display:none}
-  .s1 .scrim{background:linear-gradient(0deg,rgba(6,28,34,.97) 0,rgba(6,28,34,.88) 36%,rgba(6,28,34,.2) 64%,transparent 80%)}
+  .s1 .scrim{background:linear-gradient(0deg,rgba(122,15,25,.98) 0,rgba(165,28,39,.93) 34%,rgba(150,24,34,.3) 60%,transparent 76%)}
   .s1 .branch{width:96vw;left:-6vw;top:70px}
   .chip,.s5 .chip{left:auto;right:var(--gut);top:128px;bottom:auto;width:auto;max-width:74vw;grid-template-columns:54px auto;padding:8px 14px 8px 8px;gap:10px} .chip small{display:none} .chip h3{font-size:13px;margin:0 0 2px} .chip .pr{font-size:15px}
   .s1 .chip{top:auto;bottom:calc(86px + 46svh)} .s2 .chip{display:none}
